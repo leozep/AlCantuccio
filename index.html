@@ -235,28 +235,37 @@
                     <div class="w-32 h-1 bg-white/30 mx-auto rounded-full mt-2"></div>
                 </div>
 
-                <!-- Layout centrato con solo i Piatti del Giorno -->
-                <div class="flex justify-center">
+                <!-- Layout a colonna singola -->
+                <div class="max-w-xl mx-auto">
                     
-                    <!-- Piatti del Giorno -->
-                    <div class="text-center font-geo text-white/90 w-full max-w-lg">
-                        <h4 class="font-script text-4xl text-brand-green mb-6 transform -rotate-2 inline-block border-b-2 border-white/20 pb-1">I Piatti del Giorno</h4>
+                    <!-- Menu Sagra dell'Uva -->
+                    <div class="text-center font-geo text-white/90 relative">
                         
-                        <div class="w-full space-y-4">
-                            <!-- Item 1 -->
-                            <div class="flex justify-between items-center border-b border-white/20 pb-3 hover:bg-white/10 p-3 rounded transition-all shadow-sm hover:shadow-md group text-left">
-                                <div class="flex-1 pr-4">
-                                    <h4 class="text-xl font-geo font-bold text-white mb-1">Gelato con le more</h4>
-                                </div>
-                                <span class="text-white font-bold text-xl whitespace-nowrap">€5</span>
+                        <h4 class="font-script text-4xl text-brand-red mb-2 transform rotate-1 inline-block border-b-2 border-white/20 pb-1">Sagra dell'Uva</h4>
+                        <p class="font-sans text-sm text-white/70 mb-6 uppercase tracking-widest font-bold">4 Ottobre</p>
+
+                        <div class="space-y-5 text-base sm:text-lg leading-snug">
+                            <div>
+                                <p class="text-brand-green font-bold mb-1 uppercase tracking-wider text-sm">Antipasto</p>
+                                <p class="text-white/90 text-sm sm:text-base">Assaggini di trippata, frittata di patate marinese, fagioli, melanzane alla parmigiana</p>
                             </div>
 
-                            <!-- Item 2 -->
-                            <div class="flex justify-between items-center border-b border-white/20 pb-3 hover:bg-white/10 p-3 rounded transition-all shadow-sm hover:shadow-md group text-left">
-                                <div class="flex-1 pr-4">
-                                    <h4 class="text-xl font-geo font-bold text-white mb-1">Scaloppina al marsala</h4>
-                                </div>
-                                <span class="text-white font-bold text-xl whitespace-nowrap">€12</span>
+                            <div>
+                                <p class="text-brand-green font-bold mb-1 uppercase tracking-wider text-sm">Primo a Scelta</p>
+                                <p class="text-white/90 text-sm sm:text-base">Tonnarelli Cacio e Pepe <br><span class="italic text-gray-400 text-xs">oppure</span><br>Rigatoni all'amatriciana</p>
+                            </div>
+
+                            <div>
+                                <p class="text-brand-green font-bold mb-1 uppercase tracking-wider text-sm">Secondo e Contorno</p>
+                                <p class="text-white/90 text-sm sm:text-base">Misto di straccetti al radicchio, saltimbocca alla romana, bocconcini di pollo alla cacciatora, cicoria ripassata e patate arrosto</p>
+                            </div>
+
+                            <div>
+                                <p class="text-white/90 text-sm">Ciambella al mosto con romanella, Acqua, &frac14; Marino Artigianale (bianco o rosso)</p>
+                            </div>
+
+                            <div class="mt-4 transform rotate-2">
+                                <span class="border-2 border-brand-red rounded-full px-4 py-2 text-2xl text-brand-red font-bold">€ 35</span>
                             </div>
                         </div>
                     </div>
@@ -459,7 +468,6 @@
         function renderMenu(e){const n=document.getElementById("menu-container"),a=menuData[e];a&&(n.innerHTML=a.map(e=>`\n                <div class="flex justify-between items-start border-b border-gray-300 pb-4 hover:bg-white p-4 rounded transition-all shadow-sm hover:shadow-md group">\n                    <div class="flex-1 pr-4">\n                        <h4 class="text-xl font-geo font-bold text-brand-green mb-1 group-hover:text-brand-red transition-colors">${e.name}</h4>\n                        ${e.desc?`<p class="text-gray-500 text-sm font-light italic">${e.desc}</p>`:""}\n                    </div>\n                    <span class="text-brand-dark font-bold text-xl whitespace-nowrap">${e.price}</span>\n                </div>\n            `).join(""),document.querySelectorAll(".menu-tab").forEach(n=>{n.classList.remove("bg-brand-green","text-white","shadow-lg","transform","scale-105"),n.classList.add("text-gray-500","bg-white","border","border-gray-200"),n.dataset.category===e&&(n.classList.remove("text-gray-500","bg-white","border","border-gray-200"),n.classList.add("bg-brand-green","text-white","shadow-lg","transform","scale-105"))}))}
         function handleReservation(e){e.preventDefault();const n=e.target,a=n.querySelector("button"),t=a.innerHTML,r=n.querySelector('[name="name"]').value,o=n.querySelector('[name="phone"]').value,i=n.querySelector('[name="date"]').value,s=n.querySelector('[name="time"]').value,c=n.querySelector('[name="guests"]').value,l=n.querySelector('[name="notes"]').value,d=new Date(i).toLocaleDateString("it-IT",{weekday:"long",year:"numeric",month:"long",day:"numeric"}),m=`Ciao! Vorrei prenotare un tavolo per ${c} persone a nome ${r} per ${d} alle ore ${s}. Il mio numero è ${o}.${l?" Note aggiuntive: "+l:""}`,u=encodeURIComponent(m);a.innerHTML='<i class="fas fa-check"></i> Apro WhatsApp...',a.classList.remove("bg-brand-green"),a.classList.add("bg-gray-800"),window.open(`https://wa.me/393921384418?text=${u}`,"_blank"),setTimeout(()=>{a.innerHTML=t,a.classList.add("bg-brand-green"),a.classList.remove("bg-gray-800"),n.reset()},3e3)}
         
-        /* Modificato: Rimossi Calzoni, Vini Bianchi e Vini Rossi dai bottoni */
         function initMenu(){const e=document.getElementById("menu-tabs");e.innerHTML=[{id:"antipasti",label:"Antipasti"},{id:"primi",label:"Primi"},{id:"secondi",label:"Secondi"},{id:"contorni",label:"Contorni"},{id:"pizze",label:"Pizze"},{id:"bevande",label:"Bevande"},{id:"dolci",label:"Dolci"}].map(e=>`\n                <button \n                    class="menu-tab px-6 py-2 rounded-full font-bold uppercase text-sm transition-all duration-300 focus:outline-none m-1" \n                    onclick="renderMenu('${e.id}')"\n                    data-category="${e.id}">\n                    ${e.label}\n                </button>\n            `).join(""),renderMenu("antipasti")}
         function closeMenu(){document.getElementById("mobile-menu").classList.add("hidden")}
         
